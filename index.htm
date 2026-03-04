@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Наперстки 🎩</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Nunito:wght@400;700;900&display=swap');
+
+  :root {
+    --bg: #1a0533;
+    --surface: #2d0a52;
+    --cup: #7c3aed;
+    --cup-dark: #5b21b6;
+    --cup-shine: #a78bfa;
+    --gold: #fbbf24;
+    --gold-dark: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #f5f3ff;
+    --muted: #c4b5fd;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 50% 10%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 30%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 15% 70%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 80%, rgba(255,255,255,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 60% 90%, rgba(255,255,255,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 35% 55%, rgba(196,181,253,0.4) 0%, transparent 100%),
+      radial-gradient(2px 2px at 75% 20%, rgba(196,181,253,0.3) 0%, transparent 100%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 50% 0%, rgba(124,58,237,0.3) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 10% 100%, rgba(16,185,129,0.15) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 30% at 90% 100%, rgba(251,191,36,0.1) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  #app {
+    width: 100%;
+    max-width: 420px;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ========== HEADER ========== */
+  #header {
+    width: 100%;
+    padding: 16px 20px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .stat-box {
+    background: rgba(45,10,82,0.8);
+    border: 1px solid rgba(167,139,250,0.3);
+    border-radius: 16px;
+    padding: 8px 16px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+
+  .stat-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  .stat-value { font-family: 'Fredoka One', cursive; font-size: 28px; color: var(--gold); line-height: 1; text-shadow: 0 0 20px rgba(251,191,36,0.5); }
+
+  .level-badge {
+    background: linear-gradient(135deg, var(--cup), var(--cup-dark));
+    border-radius: 16px;
+    padding: 8px 16px;
+    text-align: center;
+    border: 1px solid rgba(167,139,250,0.4);
+    box-shadow: 0 0 20px rgba(124,58,237,0.3);
+  }
+
+  .level-label { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 700; }
+  .level-value { font-family: 'Fredoka One', cursive; font-size: 28px; color: #fff; line-height: 1; }
+
+  /* ========== CHARACTER SELECT ========== */
+  #char-screen {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    padding: 10px 20px 20px;
+    flex: 1;
+  }
+
+  .char-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 32px;
+    color: var(--gold);
+    text-align: center;
+    text-shadow: 0 0 30px rgba(251,191,36,0.6);
+    margin-bottom: 6px;
+  }
+
+  .char-subtitle { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 24px; }
+
+  .char-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    width: 100%;
+    max-width: 340px;
+    margin-bottom: 30px;
+  }
+
+  .char-card {
+    background: rgba(45,10,82,0.7);
+    border: 2px solid rgba(167,139,250,0.2);
+    border-radius: 20px;
+    padding: 14px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .char-photo {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    margin-bottom: 8px;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5));
+  }
+
+  .char-card.selected {
+    border-color: var(--gold);
+    box-shadow: 0 0 25px rgba(251,191,36,0.4);
+    transform: scale(1.05);
+  }
+
+  .char-name { font-family: 'Fredoka One', cursive; font-size: 13px; color: var(--text); text-align: center; }
+
+  .char-selected-badge {
+    position: absolute; top: 6px; right: 6px; width: 20px; height: 20px;
+    background: var(--gold); border-radius: 50%; display: flex;
+    align-items: center; justify-content: center; font-size: 11px; opacity: 0; color: #1a0533; font-weight: bold;
+  }
+
+  .char-card.selected .char-selected-badge { opacity: 1; }
+
+  .start-btn {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: #1a0533; font-family: 'Fredoka One', cursive; font-size: 22px;
+    padding: 14px 50px; border: none; border-radius: 50px; cursor: pointer;
+    transition: all 0.2s; box-shadow: 0 8px 30px rgba(251,191,36,0.4);
+  }
+
+  .start-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  /* ========== GAME SCREEN ========== */
+  #game-screen { display: none; flex-direction: column; align-items: center; width: 100%; flex: 1; padding: 0 10px; }
+
+  #status-msg {
+    font-family: 'Fredoka One', cursive; font-size: 20px; color: var(--muted);
+    text-align: center; min-height: 32px; margin-bottom: 10px;
+  }
+
+  #table-area { width: 100%; max-width: 400px; position: relative; height: 280px; margin: 0 auto; }
+
+  #table-surface {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 30px;
+    background: linear-gradient(180deg, #3d1a6e, #2a1050); border-radius: 20px;
+    border-top: 2px solid rgba(167,139,250,0.3);
+  }
+
+  .cup-wrapper {
+    position: absolute; bottom: 14px; width: 100px; height: 240px;
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+    transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1); z-index: 10;
+  }
+
+  .character-img {
+    position: absolute; bottom: 26px; width: 65px; height: 65px;
+    background-size: contain; background-repeat: no-repeat; background-position: center;
+    opacity: 0; transition: opacity 0.2s; z-index: 5;
+  }
+
+  .character-img.visible { opacity: 1; }
+
+  .cup-body {
+    position: relative; width: 90px; height: 100px;
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1); transform-origin: bottom center; z-index: 10;
+  }
+
+  .cup-wrapper.lifted .cup-body { transform: translateY(-90px); }
+  .cup-svg { width: 90px; height: 100px; filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6)); }
+
+  /* ========== GAME OVER ========== */
+  #gameover-screen { display: none; flex-direction: column; align-items: center; width: 100%; flex: 1; justify-content: center; padding: 20px; }
+  .go-emoji { font-size: 80px; margin-bottom: 16px; }
+  .go-title { font-family: 'Fredoka One', cursive; font-size: 48px; color: var(--red); margin-bottom: 8px; }
+  .go-score-box { background: rgba(45,10,82,0.8); border: 2px solid rgba(251,191,36,0.4); border-radius: 24px; padding: 20px 40px; text-align: center; margin-bottom: 30px; }
+  .go-score-val { font-family: 'Fredoka One', cursive; font-size: 64px; color: var(--gold); line-height: 1; }
+  .restart-btn { background: linear-gradient(135deg, var(--cup), var(--cup-dark)); color: white; font-family: 'Fredoka One', cursive; font-size: 22px; padding: 14px 50px; border: none; border-radius: 50px; cursor: pointer; }
+
+  /* ========== FX ========== */
+  .particle { position: fixed; width: 8px; height: 8px; border-radius: 50%; pointer-events: none; z-index: 100; animation: particleFly 0.8s ease-out forwards; }
+  @keyframes particleFly { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; } }
+  #round-flash { position: fixed; inset: 0; background: rgba(16,185,129,0.15); pointer-events: none; z-index: 50; opacity: 0; transition: opacity 0.3s; }
+  #round-flash.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div id="header">
+    <div class="stat-box"><div class="stat-label">Очки</div><div class="stat-value" id="score-display">0</div></div>
+    <div class="level-badge"><div class="level-label">Рівень</div><div class="level-value" id="level-display">1</div></div>
+    <div class="stat-box"><div class="stat-label">Рекорд</div><div class="stat-value" id="best-display">0</div></div>
+  </div>
+
+  <div id="char-screen">
+    <div class="char-title">🎩 Наперстки</div>
+    <div class="char-subtitle">Обери свого героя!</div>
+    <div class="char-grid">
+      <div class="char-card" onclick="selectChar(0)">
+        <div class="char-selected-badge">✓</div>
+        <img src="Tito.png" class="char-photo" alt="Tito">
+        <div class="char-name">Tito</div>
+      </div>
+      <div class="char-card" onclick="selectChar(1)">
+        <div class="char-selected-badge">✓</div>
+        <img src="Smartik.png" class="char-photo" alt="Smartik">
+        <div class="char-name">Smartik</div>
+      </div>
+      <div class="char-card" onclick="selectChar(2)">
+        <div class="char-selected-badge">✓</div>
+        <img src="Junior.png" class="char-photo" alt="Junior">
+        <div class="char-name">Junior</div>
+      </div>
+      <div class="char-card" onclick="selectChar(3)">
+        <div class="char-selected-badge">✓</div>
+        <img src="Fil.png" class="char-photo" alt="Fil">
+        <div class="char-name">Fil</div>
+      </div>
+      <div class="char-card" onclick="selectChar(4)">
+        <div class="char-selected-badge">✓</div>
+        <img src="Milka.png" class="char-photo" alt="Milka">
+        <div class="char-name">Milka</div>
+      </div>
+    </div>
+    <button class="start-btn" id="start-btn" onclick="startGame()" disabled>Грати!</button>
+  </div>
+
+  <div id="game-screen">
+    <div id="status-msg">Запам'ятай!</div>
+    <div id="table-area">
+      <div class="cup-wrapper" id="cup0">
+        <div class="character-img" id="char0"></div>
+        <div class="cup-body">
+          <svg class="cup-svg" viewBox="0 0 90 100"><defs><linearGradient id="g0" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#a78bfa"/><stop offset="50%" style="stop-color:#7c3aed"/><stop offset="100%" style="stop-color:#4c1d95"/></linearGradient></defs>
+            <path d="M15 10 Q10 10 8 20 L4 85 Q3 95 12 97 L78 97 Q87 95 86 85 L82 20 Q80 10 75 10 Z" fill="url(#g0)"/></svg>
+        </div>
+      </div>
+      <div class="cup-wrapper" id="cup1">
+        <div class="character-img" id="char1"></div>
+        <div class="cup-body">
+          <svg class="cup-svg" viewBox="0 0 90 100"><path d="M15 10 Q10 10 8 20 L4 85 Q3 95 12 97 L78 97 Q87 95 86 85 L82 20 Q80 10 75 10 Z" fill="url(#g0)"/></svg>
+        </div>
+      </div>
+      <div class="cup-wrapper" id="cup2">
+        <div class="character-img" id="char2"></div>
+        <div class="cup-body">
+          <svg class="cup-svg" viewBox="0 0 90 100"><path d="M15 10 Q10 10 8 20 L4 85 Q3 95 12 97 L78 97 Q87 95 86 85 L82 20 Q80 10 75 10 Z" fill="url(#g0)"/></svg>
+        </div>
+      </div>
+      <div id="table-surface"></div>
+    </div>
+  </div>
+
+  <div id="gameover-screen">
+    <div class="go-emoji">😵</div>
+    <div class="go-title">Програш!</div>
+    <div class="go-score-box">
+      <div class="go-score-val" id="final-score">0</div>
+    </div>
+    <button class="restart-btn" onclick="goToCharSelect()">🔄 Ще раз!</button>
+  </div>
+</div>
+
+<div id="round-flash"></div>
+
+<script>
+const CHARS = [
+  { name: 'Tito',    img: 'Tito.png' },
+  { name: 'Smartik', img: 'Smartik.png' },
+  { name: 'Junior',  img: 'Junior.png' },
+  { name: 'Fil',     img: 'Fil.png' },
+  { name: 'Milka',   img: 'Milka.png' },
+];
+
+let selectedChar = -1;
+let score = 0;
+let best = 0;
+let level = 1;
+let positions = [0, 1, 2];
+let hiddenCup = 0;
+let gamePhase = 'idle';
+let isBusy = false;
+
+function selectChar(idx) {
+  selectedChar = idx;
+  document.querySelectorAll('.char-card').forEach((c, i) => c.classList.toggle('selected', i === idx));
+  document.getElementById('start-btn').disabled = false;
+}
+
+function goToCharSelect() {
+  document.getElementById('gameover-screen').style.display = 'none';
+  document.getElementById('char-screen').style.display = 'flex';
+  document.getElementById('game-screen').style.display = 'none';
+  selectedChar = -1;
+  document.querySelectorAll('.char-card').forEach(c => c.classList.remove('selected'));
+  document.getElementById('start-btn').disabled = true;
+}
+
+function startGame() {
+  if (selectedChar < 0) return;
+  score = 0; level = 1; updateHUD();
+  document.getElementById('char-screen').style.display = 'none';
+  document.getElementById('game-screen').style.display = 'flex';
+  
+  for (let i = 0; i < 3; i++) {
+    const el = document.getElementById('char' + i);
+    el.style.backgroundImage = `url('${CHARS[selectedChar].img}')`;
+    el.classList.remove('visible');
+  }
+  beginRound();
+}
+
+function beginRound() {
+  isBusy = true; gamePhase = 'showing';
+  hiddenCup = Math.floor(Math.random() * 3);
+  for (let i = 0; i < 3; i++) {
+    const w = document.getElementById('cup' + i);
+    w.classList.add('no-transition');
+    w.classList.remove('lifted', 'correct', 'wrong', 'clickable');
+    document.getElementById('char' + i).classList.remove('visible');
+  }
+  positions = [0, 1, 2];
+  applyCupPositions(true);
+  setStatus('Запам\'ятай! 👀');
+  setTimeout(() => {
+    liftCup(hiddenCup, true);
+    setTimeout(() => {
+      liftCup(hiddenCup, false);
+      setTimeout(() => startShuffling(), 600);
+    }, 1000);
+  }, 400);
+}
+
+function liftCup(cupIdx, lift) {
+  const wrapper = document.getElementById('cup' + cupIdx);
+  const charEl = document.getElementById('char' + cupIdx);
+  if (lift) { wrapper.classList.add('lifted'); charEl.classList.add('visible'); }
+  else { wrapper.classList.remove('lifted'); charEl.classList.remove('visible'); }
+}
+
+function startShuffling() {
+  gamePhase = 'shuffling';
+  setStatus('Стеж уважно! 🎩');
+  let swapsDone = 0;
+  const numSwaps = 3 + Math.min(level - 1, 7);
+  const delay = Math.max(280, 600 - (level - 1) * 40);
+
+  function doSwap() {
+    if (swapsDone >= numSwaps) {
+      setTimeout(() => {
+        gamePhase = 'guessing'; setStatus('Де герой? Тисни! 👇'); setCupsClickable(true); isBusy = false;
+      }, 300);
+      return;
+    }
+    let a = Math.floor(Math.random() * 3), b;
+    do { b = Math.floor(Math.random() * 3); } while (b === a);
+    let cupA = positions.indexOf(a), cupB = positions.indexOf(b);
+    positions[cupA] = b; positions[cupB] = a;
+    applyCupPositions(false);
+    swapsDone++;
+    setTimeout(doSwap, delay);
+  }
+  setTimeout(doSwap, 400);
+}
+
+function applyCupPositions(instant) {
+  const tableArea = document.getElementById('table-area');
+  const areaWidth = tableArea.offsetWidth || 380;
+  const slotPositions = [areaWidth * 0.12, areaWidth * 0.5 - 45, areaWidth * 0.88 - 90];
+  for (let i = 0; i < 3; i++) {
+    const cup = document.getElementById('cup' + i);
+    if (instant) cup.classList.add('no-transition');
+    cup.style.left = slotPositions[positions[i]] + 'px';
+    if (instant) requestAnimationFrame(() => cup.classList.remove('no-transition'));
+  }
+}
+
+function setCupsClickable(on) {
+  for (let i = 0; i < 3; i++) {
+    const cup = document.getElementById('cup' + i);
+    cup.classList.toggle('clickable', on);
+    cup.onclick = on ? () => onCupClick(i) : null;
+  }
+}
+
+function onCupClick(cupIdx) {
+  if (gamePhase !== 'guessing' || isBusy) return;
+  isBusy = true; setCupsClickable(false);
+  const correct = (cupIdx === hiddenCup);
+  liftCup(cupIdx, true);
+  if (correct) {
+    document.getElementById('cup' + cupIdx).classList.add('correct');
+    score++; level = Math.floor(score / 2) + 1;
+    if (score > best) best = score;
+    updateHUD(); setStatus('🎉 Вірно!'); flashScreen('#10b981'); spawnParticles(document.getElementById('cup' + cupIdx));
+    setTimeout(() => { liftCup(cupIdx, false); setTimeout(() => beginRound(), 300); }, 900);
+  } else {
+    document.getElementById('cup' + cupIdx).classList.add('wrong');
+    liftCup(hiddenCup, true); setStatus('❌ Не вгадав!'); flashScreen('#ef4444');
+    setTimeout(() => showGameOver(), 1400);
+  }
+}
+
+function showGameOver() {
+  document.getElementById('game-screen').style.display = 'none';
+  document.getElementById('final-score').textContent = score;
+  document.getElementById('gameover-screen').style.display = 'flex';
+}
+
+function updateHUD() {
+  document.getElementById('score-display').textContent = score;
+  document.getElementById('level-display').textContent = level;
+  document.getElementById('best-display').textContent = best;
+}
+
+function setStatus(msg) { document.getElementById('status-msg').textContent = msg; }
+
+function flashScreen(color) {
+  const el = document.getElementById('round-flash');
+  el.style.background = color + '22'; el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 300);
+}
+
+function spawnParticles(wrapper) {
+  const rect = wrapper.getBoundingClientRect();
+  const cx = rect.left + rect.width / 2, cy = rect.top + rect.height / 2;
+  for (let i = 0; i < 12; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const angle = (i / 12) * Math.PI * 2, dist = 60 + Math.random() * 60;
+    p.style.cssText = `left: ${cx-4}px; top: ${cy-4}px; background: #fbbf24; --tx: ${Math.cos(angle)*dist}px; --ty: ${Math.sin(angle)*dist}px;`;
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 800);
+  }
+}
+
+window.addEventListener('resize', () => applyCupPositions(true));
+updateHUD();
+</script>
+</body>
+</html>
