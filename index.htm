@@ -279,6 +279,11 @@
         <img src="Milka.png" class="char-photo" alt="Milka">
         <div class="char-name">Milka</div>
       </div>
+      <div class="char-card" onclick="selectChar(5)">
+        <div class="char-selected-badge">✓</div>
+        <img src="Bark.png" class="char-photo" alt="Bark">
+        <div class="char-name">Bark</div>
+      </div>
     </div>
     <button class="start-btn" id="start-btn" onclick="startGame()" disabled>Грати!</button>
   </div>
@@ -328,6 +333,7 @@ const CHARS = [
   { name: 'Junior',  img: 'Junior.png' },
   { name: 'Fil',     img: 'Fil.png' },
   { name: 'Milka',   img: 'Milka.png' },
+  { name: 'Bark',   img: 'Bark.png' },
 ];
 
 let selectedChar = -1;
